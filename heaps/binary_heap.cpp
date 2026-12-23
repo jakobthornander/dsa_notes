@@ -129,3 +129,20 @@ int main() {
 
     return 0;
 }
+
+/*
+ * Time complexity:
+ *   get_min()       O(1)
+ *   is_empty()      O(1)
+ *   size()          O(1)
+ *   swim()          O(log n)
+ *   sink()          O(log n)
+ *   insert()        O(log n) amortized
+ *   remove_min()    O(log n)
+ *   search(value)   O(n)
+ *   build_heap()    O(n) using bottom-up heapification
+ *
+ * Space complexity:
+ *   Storage:        O(n)
+ *   Recursive swim/sink: O(log n) auxiliary space
+*/
