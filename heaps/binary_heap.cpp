@@ -22,6 +22,10 @@ public:
 
     void insert(int val);
     int remove_min();
+
+    void build_heap_bottom_up(const std::vector<int>& values);
+    void build_heap_top_down(const std::vector<int>& values);
+    void merge(const MinHeap& other);   
 };
 
 int MinHeap::parent(int i) {
@@ -100,6 +104,41 @@ void MinHeap::sink(int i) {
 
 int MinHeap::size(){
     return data.size();
+}
+
+void MinHeap::build_heap_top_down(const std::vector<int>& values){
+    data = values;
+
+    for(int i = 1; i < data.size() - 1; i++){
+        swim(i);
+    }
+
+}
+
+void MinHeap::build_heap_bottom_up(const std::vector<int>& values){
+    data = values;
+
+    int start = ((data.size() - 1) - 1) / 2;
+
+
+    for(int i = start; i >= 0; i--){
+        sink(i);
+    }
+}
+
+/*
+Varför är bottom up snabbare?
+
+Totalt färre max steg för alla noder
+*/
+
+void MinHeap::merge(const MinHeap& other){
+    for(int val : other.data){
+        data.push_back(val);
+    }
+
+    build_heap_bottom_up(data);
+
 }
 
 int main() {
